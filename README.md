@@ -1,59 +1,40 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
-  <img alt="go-template" src="docs/assets/hero-light.svg" width="100%">
-</picture>
+<img src="docs/assets/hero.webp" alt="go-template" width="100%" />
 
-<br/>
+<br />
 
-<p><strong>轻量务实的 Go 1.26 + Gin 与 React 19 全栈项目模板：内置 zap 请求级观测、Makefile 统一入口、多阶段 Docker 构建与模板派生脚本。</strong></p>
+<h3>轻量务实的 Go 1.26 + Gin 与 React 19 全栈项目模板，以 Makefile 统一研发门禁、结构化观测与容器交付。</h3>
 
 <p>
-  <a href="VERSION"><img src="https://img.shields.io/badge/Version-0.1.0-00ADD8?style=flat-square&labelColor=18181B" alt="Version 0.1.0" /></a>
-  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26-27272A?style=flat-square&labelColor=18181B&logo=go&logoColor=E4E4E7" alt="Go 1.26" /></a>
-  <a href="go.mod"><img src="https://img.shields.io/badge/Backend-Gin%20%2B%20zap-27272A?style=flat-square&labelColor=18181B" alt="Gin + zap" /></a>
-  <a href="frontend/package.json"><img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-27272A?style=flat-square&labelColor=18181B&logo=vite&logoColor=E4E4E7" alt="React 19 + Vite 8" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3F3F46?style=flat-square&labelColor=18181B" alt="MIT License" /></a>
+  <a href="VERSION"><img src="https://img.shields.io/badge/Version-0.1.0-00ADD8?style=flat&labelColor=0D1117" alt="Version 0.1.0" /></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26%20%2B%20Gin-1F2937?style=flat&labelColor=0D1117&logo=go&logoColor=E5E7EB" alt="Go 1.26 + Gin" /></a>
+  <a href="frontend/package.json"><img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-1F2937?style=flat&labelColor=0D1117&logo=vite&logoColor=E5E7EB" alt="React 19 + Vite 8" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1F2937?style=flat&labelColor=0D1117" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="#核心能力">核心能力</a> &nbsp;&middot;&nbsp;
-  <a href="#快速开始">快速开始</a> &nbsp;&middot;&nbsp;
-  <a href="#架构设计">架构设计</a> &nbsp;&middot;&nbsp;
-  <a href="#派生指南">派生指南</a> &nbsp;&middot;&nbsp;
-  <a href="#参考手册">参考手册</a>
+  <a href="#核心亮点">核心亮点</a> &nbsp;·&nbsp;
+  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
+  <a href="#架构设计">架构设计</a> &nbsp;·&nbsp;
+  <a href="#派生指南">派生指南</a> &nbsp;·&nbsp;
+  <a href="#makefile-与配置">Makefile 与配置</a>
 </p>
+
+<br />
+
+<img src="docs/assets/showcase.webp" alt="go-template Showcase" width="100%" />
 
 </div>
 
 ---
 
-## 核心能力
+## 核心亮点
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>01 · 清晰的 Go 1.26 + Gin 边界</h3>
-      采用 <code>cmd/server</code> 入口与 <code>internal/{config,httpserver,model,observability,service}</code> 分层，启动期校验 <code>PORT</code>、<code>SERVICE_NAME</code>、<code>LOG_LEVEL</code>，不强绑数据库、ORM 或 gRPC。
-    </td>
-    <td width="50%" valign="top">
-      <h3>02 · 请求级 zap 结构化观测</h3>
-      中间件自动透传或生成 <code>X-Request-ID</code>，通过 <code>observability.FromContext</code> 输出请求级日志；开发态采用彩色 console，非开发态输出 JSON，并预留 <code>trace_id</code> / <code>span_id</code> 上下文字段。
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>03 · 轻量 React 19 + Vite 8 前端</h3>
-      <code>frontend/</code> 基于 <code>pnpm</code>、React 19、TypeScript 6、Vite 8、Tailwind CSS 4 与 Vitest；内置 <code>/health</code> 联调示例与开发代理，刻意保持极简、不预装重型 UI 组件库。
-    </td>
-    <td width="50%" valign="top">
-      <h3>04 · Makefile 门禁与多阶段容器</h3>
-      <code>Makefile</code> 统一编排测试、<code>golangci-lint v2.11.4</code>、前后端构建与 <code>make ci-check</code>；<code>Dockerfile</code> 使用 <code>golang:1.26-alpine</code> 到非 root <code>alpine:3.22</code> 多阶段构建并内置 <code>HEALTHCHECK</code>。
-    </td>
-  </tr>
-</table>
+- **清晰的 Go 1.26 + Gin 分层边界** — 采用 `cmd/server` 入口与 `internal/{config,httpserver,model,observability,service}` 分层，启动期校验 `PORT`、`SERVICE_NAME`、`LOG_LEVEL`，不强绑数据库、ORM 或 gRPC。
+- **请求级 zap 结构化观测** — 中间件自动透传或生成 `X-Request-ID`，通过 `observability.FromContext` 输出请求级日志；开发态采用彩色 console，非开发态输出 JSON，并预留 `trace_id` / `span_id` 上下文字段。
+- **极简 React 19 + Vite 8 前端** — `frontend/` 基于 `pnpm`、React 19、TypeScript 6、Vite 8、Tailwind CSS 4 与 Vitest；内置 `/health` 联调示例与开发代理，刻意保持轻量、不预装重型 UI 组件库。
+- **Makefile 门禁与多阶段容器** — `Makefile` 统一编排测试、`golangci-lint v2.11.4`、前后端构建与 `make ci-check`；`Dockerfile` 使用 `golang:1.26-alpine` 到非 root `alpine:3.22` 多阶段构建并内置 `HEALTHCHECK`。
 
 ---
 
@@ -105,7 +86,7 @@ curl http://localhost:8080/health
 ## 架构设计
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#18181B', 'primaryTextColor': '#F4F4F5', 'primaryBorderColor': '#3F3F46', 'lineColor': '#71717A', 'secondaryColor': '#27272A', 'tertiaryColor': '#09090B', 'fontFamily': 'ui-sans-serif, system-ui, sans-serif'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#111827', 'primaryTextColor': '#F3F4F6', 'primaryBorderColor': '#374151', 'lineColor': '#6B7280', 'secondaryColor': '#1F2937', 'tertiaryColor': '#0D1117', 'fontFamily': 'ui-sans-serif, system-ui, sans-serif'}}}%%
 flowchart LR
     FE["frontend/ (React 19 + Vite 8)"] -->|"HTTP /health"| CMD["cmd/server/main.go"]
     CMD --> HTTP["internal/httpserver (Gin + RequestID + zap)"]
@@ -115,7 +96,7 @@ flowchart LR
     OBS["internal/observability (zap + Context)"] --> HTTP
     OBS --> SVC
 
-    classDef surface fill:#18181B,stroke:#3F3F46,color:#F4F4F5,stroke-width:1.2px
+    classDef surface fill:#111827,stroke:#374151,color:#F3F4F6,stroke-width:1.2px
     classDef accent fill:#00ADD8,stroke:#00ADD8,color:#FFFFFF,stroke-width:1.2px
     class FE,CMD,SVC,MDL,CFG,OBS surface
     class HTTP accent
@@ -160,14 +141,13 @@ flowchart LR
    ```
 
 > [!IMPORTANT]
-> 本仓库以 [`Makefile`](Makefile) 作为唯一命令入口，提交前请运行 `make ci-check`（涵盖后端测试、构建、lint、前端测试/构建及 Docker 镜像构建）。仓库协作约定见 [`AGENTS.md`](AGENTS.md) 与 [`CLAUDE.md`](CLAUDE.md)。
+> 本仓库以 [`Makefile`](Makefile) 作为唯一命令入口，提交前请运行 `make ci-check`（涵盖后端测试、构建、lint、前端测试 / 构建及 Docker 镜像构建）。仓库协作约定见 [`AGENTS.md`](AGENTS.md) 与 [`CLAUDE.md`](CLAUDE.md)。
 
 ---
 
-## 参考手册
+## Makefile 与配置
 
-<details>
-<summary><strong>Makefile 命令参考（Command Reference）</strong></summary>
+### Makefile 命令参考
 
 | 目标 | 行为 |
 | :--- | :--- |
@@ -182,10 +162,7 @@ flowchart LR
 | `make docker-build` | 构建本地镜像 `go-template:local` |
 | `make ci-check` | 执行 `fullstack` + `docker-build` 全量门禁 |
 
-</details>
-
-<details>
-<summary><strong>环境变量与日志行为（Configuration & Logging）</strong></summary>
+### 环境变量与日志行为
 
 | 变量名 | 默认值 | 位置 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -195,7 +172,9 @@ flowchart LR
 | `SERVICE_NAME` | `go-template` | `.env.example` | 服务标识，同时写入日志字段与 `/health` 响应 |
 | `VITE_API_BASE_URL` | `http://localhost:8080` | `frontend/.env.example` | 前端请求后端 API 的基地址 |
 
-</details>
+---
+
+## 附录
 
 <details>
 <summary><strong>项目目录结构（Project Structure）</strong></summary>
@@ -226,26 +205,28 @@ go-template/
 </details>
 
 <details>
-<summary><strong>容器构建与发版清单（Docker & Release）</strong></summary>
+<summary><strong>容器构建与发版清单（Docker &amp; Release）</strong></summary>
 
-**构建本地容器镜像：**
+### 构建本地容器镜像
 
 ```bash
 docker build -t go-template:local .
 ```
 
-`Dockerfile` 采用 `golang:1.26-alpine` 静态编译（`CGO_ENABLED=0`，遵循 BuildKit `TARGETOS`/`TARGETARCH`），运行阶段基于 `alpine:3.22` 非 root `app` 用户，并内置对 `http://127.0.0.1:${PORT:-8080}/health` 的 `HEALTHCHECK`。
+`Dockerfile` 采用 `golang:1.26-alpine` 静态编译（`CGO_ENABLED=0`，遵循 BuildKit `TARGETOS` / `TARGETARCH`），运行阶段基于 `alpine:3.22` 非 root `app` 用户，并内置对 `http://127.0.0.1:${PORT:-8080}/health` 的 `HEALTHCHECK`。
 
-**手工发版建议流程（本仓库内置 CI，不自动发布 GitHub Release）：**
+### 手工发版建议流程
+
+本仓库内置 CI，不自动发布 GitHub Release，建议按以下步骤手工发版：
 
 1. 执行 `make ci-check` 确认前后端与镜像均通过。
 2. 运行 `sh ./scripts/update_version.sh --version <x.y.z>` 同步 `VERSION` 与 `frontend/package.json`。
-3. 提交变更并手工创建/推送 `v<x.y.z>` tag，按需在 GitHub 补充 Release Notes。
+3. 提交变更并手工创建 / 推送 `v<x.y.z>` tag，按需在 GitHub 补充 Release Notes。
 
 </details>
 
 ---
 
 <div align="center">
-  <sub>Released under the <a href="LICENSE">MIT License</a> &middot; Built by <a href="https://github.com/Tendo33">Tendo33</a></sub>
+  <sub>Released under the <a href="LICENSE">MIT License</a> &nbsp;·&nbsp; Built by <a href="https://github.com/Tendo33">Tendo33</a></sub>
 </div>
