@@ -21,10 +21,6 @@
   <a href="#makefile-与配置">Makefile 与配置</a>
 </p>
 
-<br />
-
-<img src="docs/assets/showcase.webp" alt="go-template Showcase" width="100%" />
-
 </div>
 
 ---
