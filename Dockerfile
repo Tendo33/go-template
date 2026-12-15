@@ -1,9 +1,11 @@
-FROM golang:1.26-alpine AS builder
+# Cross-compile natively on the build host ($BUILDPLATFORM) for both linux/amd64 and linux/arm64.
+FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
 
 WORKDIR /app
 
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --mount=type=cache,target=/go/pkg/mod \
+    go mod download
 
 COPY cmd ./cmd
 COPY internal ./internal
@@ -12,7 +14,10 @@ COPY internal ./internal
 # that value and cross-compile the wrong architecture.
 ARG TARGETOS
 ARG TARGETARCH
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -o /server ./cmd/server
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
+    go build -trimpath -ldflags="-s -w" -o /server ./cmd/server
 
 FROM alpine:3.22
 
