@@ -16,3 +16,5 @@ frontend/*.tsbuildinfo
 frontend/vite.config.d.ts
 frontend/vite.config.js
 docs/plans
+docker-compose*.yml
+pgdata
